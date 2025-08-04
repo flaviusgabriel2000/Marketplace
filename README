@@ -1,0 +1,52 @@
+// Usturoi Flavius-Gabriel, 336CC
+// Tema 1 - Marketplace
+
+ORGANIZARE:
+
+	Ideea generala a codului meu in vederea rezolvarii temei a fost folosirea
+mecanismelor de sincronizare puse la dispozitie de Python pentru a modela o
+problema clasica din multithreading si anume Multi Producer, Multi Consumer.
+Clasa Marketplace este intermediarul dintre Producatori si Consumatori, imple-
+mentarea bazandu-se in special pe metodele definite in aceasta clasa. Aceasta
+este prevazuta cu urmatoarele campuri principale:
+	- lock -> folosit pentru a proteja accesul la anumite variabile (cum ar fi
+ID-urile producatorilor si ale cosurilor de cumparaturi), precum si pentru a evita
+intercalarea intre threadurile de tip Consumer in momentul in care scriu rezultatul
+la output
+	- p_queues -> un dictionar ce are drept chei ID-urile producatorilor, iar ca
+valoare, o lista cu produsele ce sunt furnizate catre Marketplace de fiecare producator
+	- carts -> un dictionar ce are drept chei ID-urile cosurilor de cumparaturi,
+iar ca valoare, o lista de tupluri de forma (Produs, ID producator). Tema putea fi
+implementata si fara a tine cont in fiecare tuplu de ID producator (necesar in momentul
+in care un produs era adaugat in cos si deci urma sa devina indisponibil pentru restul
+consumatorilor, fiind eliminat din p_queues) cu un timp de rulare mult mai scurt, dar
+am decis sa respect in totalitate enuntul temei
+
+	Consider ca tema este utila, deoarece aceasta acopera toate notiunile invatate
+la laborator si anume familiarizarea cu limbajul Python, sintaxa, structurile de date
+oferite, lucrul cu clase, mecanisme de sincronizare, functionalitatile de Unittesting
+si de Logging etc.
+	Cum am mentionat mai sus, puteam implementa tema cu un timp de rulare foarte
+mic pe cele 10 teste, dar asta ar fi dus la nerespectarea uneia dintre cerintele
+din enunt. Sunt sigur totusi ca se pot obtine ambele, deci exista o implemen-
+tare mai buna.
+
+IMPLEMENTARE:
+	Am implementat intregul enunt al temei: corectitudinea rezultatelor + testarea
+clasei Marketplace folosind modulul unittesting + urmarirea flow-ului clasei Marketplace
+prin fisierele de logging + utilizarea linter-ului pentru un coding style adecvat.
+	Singura dificultate (mult spus) intampinata a fost intercalarea threadurilor
+care printau rezultatele in fisierele de output: ajungeau sa scrie caractere non UTF-8,
+ce nu puteau fi decodificate la compararea rezultatelor. Am rezolvat prin partajarea
+lock-ului din Marketplace pentru fiecare thread Consumer, care cuprind print-ul intr-
+un acquire() si release().
+
+RESURSE UTILIZATE:
+	Articole folosite pentru setup-ul logger-ului:
+		https://stackoverflow.com/questions/40088496/how-to-use-pythons-rotatingfilehandler
+		https://stackoverflow.com/questions/6321160/how-to-set-timestamps-on-gmt-utc-on-python-logging
+	Utilizarea modulului unittest:
+		https://docs.python.org/3/library/unittest.html
+
+GIT: https://github.com/flaviusgabriel2000/Tema-1---Marketplace (va fi vizibil dupa expirarea
+deadline-ului hard)
